@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Projects | {{ profile.full_name }}{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <p class="eyebrow">Projects</p>
+  <h1 class="page-title">Selected Work</h1>
+  <p class="section-copy">
+    Browse projects by category and explore the problems solved, approach taken, and outcomes delivered.
+  </p>
+
+  <div class="filters">
+    {% for value, label in categories %}
+      <button type="button" onclick="filterProjects('{{ value }}')">{{ label }}</button>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="project-list">
+    {% for project in projects %}
+      <article class="project {{ project.category }}">
+        <span class="project-tag">
+          {% if project.category_label %}
+            {{ project.category_label }}
+          {% else %}
+            {{ project.get_category_display }}
+          {% endif %}
+        </span>
+        <h3>{{ project.title }}</h3>
+        <p><strong>Problem:</strong> {{ project.problem }}</p>
+        <p><strong>Solution:</strong> {{ project.solution }}</p>
+        <p><strong>Tech:</strong> {{ project.tech_stack }}</p>
+        <p><strong>Result:</strong> {{ project.result }}</p>
+        {% if project.github_url %}
+          <a href="{{ project.github_url }}" target="_blank" rel="noreferrer">View Code</a>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

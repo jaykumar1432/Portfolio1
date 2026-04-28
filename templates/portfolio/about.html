@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}About | {{ profile.full_name }}{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <p class="eyebrow">About</p>
+  <h1 class="page-title">Know The Developer</h1>
+  <p class="section-copy">{{ profile.about_text }}</p>
+</section>
+
+<section class="page-section">
+  <h2>Specialization</h2>
+  <div class="grid">
+    {% for item in specializations %}
+      <div class="card">
+        <p>{{ item.title }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

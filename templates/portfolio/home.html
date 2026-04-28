@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ profile.full_name }} | {{ profile.role }}{% endblock %}
+
+{% block nav_search %}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Automation. Backend. Security Learning.</p>
+  <h1>{{ profile.full_name }}</h1>
+  <h2>{{ profile.role }}</h2>
+  <p>{{ profile.hero_description }}</p>
+
+  <div class="hero-btns">
+    <a href="{% url 'projects' %}" class="btn">View Projects</a>
+    <a href="{% url 'contact' %}" class="btn-outline">Contact Me</a>
+    {% if request.user.is_authenticated %}
+      <a href="{% url 'download_resume' %}" class="btn-outline">Download CV</a>
+    {% else %}
+      <a href="{% url 'login' %}" class="btn-outline">Login To View CV</a>
+      <a href="{% url 'signup' %}" class="btn-outline">Sign Up</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="page-section">
+  <h2>Explore The Portfolio</h2>
+  <p class="section-copy">
+    The site now uses separate pages, so each  has its own clean route instead of in-page section anchors.
+  </p>
+  <div class="grid">
+    <div class="card">
+      <h3>About</h3>
+      <p>Read the background, developer focus, and specialization details.</p>
+      <a href="{% url 'about' %}" class="btn-outline">Go To About</a>
+    </div>
+    <div class="card">
+      <h3>Skills</h3>
+      <p>See the tools, technologies, and capabilities in a dedicated page.</p>
+      <a href="{% url 'skills' %}" class="btn-outline">Go To Skills</a>
+    </div>
+    <div class="card">
+      <h3>Projects</h3>
+      <p>Browse project work, categories, outcomes, and GitHub links.</p>
+      <a href="{% url 'projects' %}" class="btn-outline">Go To Projects</a>
+    </div>
+    <div class="card">
+      <h3>Contact</h3>
+      <p>Open the contact page and send a message directly to the database.</p>
+      <a href="{% url 'contact' %}" class="btn-outline">Go To Contact</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

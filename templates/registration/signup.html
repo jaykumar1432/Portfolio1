@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="card auth-card">
+    <h2>Create Account</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.full_name }}
+      {{ form.phone_number }}
+      {{ form.email }}
+      <div class="password-field">
+        {{ form.password1 }}
+      </div>
+      <div class="password-field">
+        {{ form.password2 }}
+      </div>
+      {% if form.errors %}
+        <div class="form-errors" data-auto-dismiss="true">{{ form.errors }}</div>
+      {% endif %}
+      <button type="submit">Create Account</button>
+    </form>
+    <p><a href="{% url 'login' %}">Already have account?</a></p>
+  </div>
+</section>
+{% endblock %}

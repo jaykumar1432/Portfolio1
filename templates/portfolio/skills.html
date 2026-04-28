@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Skills | {{ profile.full_name }}{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <p class="eyebrow">Skills</p>
+  <h1 class="page-title">Tools And Strengths</h1>
+  <p class="section-copy">
+    A focused collection of practical skills used for automation, backend systems, and problem solving.
+  </p>
+</section>
+
+<section class="page-section">
+  <div class="grid">
+    {% for skill in skills %}
+      <div class="card">
+        <h3>{{ skill.title }}</h3>
+        <p>{{ skill.description }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
